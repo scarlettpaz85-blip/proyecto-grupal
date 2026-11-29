@@ -54,7 +54,7 @@ Los valores de la tabla anterior son **solo valores por defecto**. Cada componen
 | 5b | `registrarMotivo` – Registrar motivo de no compra | User task | Interfaz: `motivoNoCompra` (obligatorio) y `comentarioNoCompra` |
 | 6b | `cerrarNoConvertido` – Registrar lead no convertido | External worker (`peluditos-cierre-topic`) | Worker → `PUT /api/leads/{leadId}/cierre` con `compro=false` y el motivo |
 
-**Cambios respecto de la Entrega 2** (pedido de la profesora): el motivo ya no se pide en "Realizar seguimiento", sino en su propia tarea en la rama "No". El worker **no cambia**: las dos tareas de cierre usan el mismo tópico. La interfaz debe mostrar la nueva tarea `registrarMotivo`.
+**Cambios respecto de la Entrega 2** (pedido del profesor): el motivo ya no se pide en "Realizar seguimiento", sino en su propia tarea en la rama "No". El worker **no cambia**: las dos tareas de cierre usan el mismo tópico. La interfaz debe mostrar la nueva tarea `registrarMotivo`.
 
 ### 2.2 Proceso 2 – Oportunidades comerciales
 
