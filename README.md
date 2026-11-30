@@ -42,7 +42,9 @@ El MVP considera registro manual de interesados, sin integración automática co
 
 [Ver diagrama de arquitectura](Arquitectura/Arquitectura.md)
 
-**Despliegue (Entrega 4):** los seis componentes están instalados en una máquina virtual Windows de **Microsoft Azure** y la interfaz se usa desde cualquier equipo en `http://191.232.199.141:3000`. La VM se mantiene detenida fuera de las pruebas y demostraciones para cuidar el crédito de estudiante.
+**Despliegue (Entrega 4):** los seis componentes están instalados en una máquina virtual Windows de **Microsoft Azure**.
+
+> 🌐 **Solución en línea:** **http://191.232.199.141:3000** (disponible durante el período de evaluación). Los componentes arrancan solos si el servidor se reinicia.
 
 | Componente | Carpeta | Tecnología | Estado Entrega 4 |
 |---|---|---|---|

@@ -38,11 +38,12 @@ Solo el puerto **3000** queda abierto hacia Internet. La interfaz llega a Flowab
 | Sistema operativo | Windows Server 2022 Datacenter |
 | Acceso de administración | Escritorio remoto (RDP, puerto 3389) |
 | Reglas de entrada (grupo de seguridad de red) | 3389 (RDP) y 3000 (interfaz) |
-| Apagado automático | Todos los días a las 2:00 (hora de Santiago) |
+| Apagado automático | Desactivado desde el 30-11-2026, para que la solución quede disponible durante la evaluación (antes: todos los días a las 2:00) |
+| IP pública | Estática (`191.232.199.141`): no cambia al detener o reiniciar la VM |
 
 > **Nota sobre la región:** la suscripción de estudiante solo permite crear recursos en `westus`, `newzealandnorth`, `brazilsouth`, `southafricanorth` y `northcentralus` (política *Allowed resource deployment regions*). Chile Central y East US fueron rechazadas. Se eligió **Brazil South** por ser la más cercana. Los tamaños B2 no estaban disponibles en esa región; por eso se usó D2s v4.
 >
-> **Costo:** la VM consume crédito mientras está encendida. Después de usarla, deténgala desde el portal (**Detener**) hasta que diga **"Detenida (desasignada)"**. Cerrar el Escritorio remoto no la apaga. Al volver a encenderla, la IP pública podría cambiar.
+> **Costo:** encendida todo el día, la VM consume unos US$ 5–7 diarios del crédito de estudiante (US$ 100). Cuando ya no se necesite, deténgala desde el portal (**Detener**) hasta que diga **"Detenida (desasignada)"**. Cerrar el Escritorio remoto con la X no la apaga ni detiene los componentes; **no use "Cerrar sesión"** si inició los componentes a mano.
 
 ### 2.2 Software
 
@@ -269,7 +270,7 @@ Ninguna dirección, puerto ni contraseña queda escrita en el código. Cada comp
 
 ## 5. Orden de encendido y apagado
 
-SQL Server y PostgreSQL son **servicios de Windows** y arrancan solos con el servidor. El resto se inicia a mano, **cada uno en su propio CMD**, que debe quedar abierto:
+SQL Server y PostgreSQL son **servicios de Windows** y arrancan solos con el servidor. Los otros cuatro componentes **también arrancan solos** mediante una tarea programada (sección 5.1). Si se quieren iniciar a mano (por ejemplo, para ver sus consolas), se hace en este orden, **cada uno en su propio CMD**, que debe quedar abierto:
 
 | Orden | Componente | Comando | Listo cuando aparece |
 |---|---|---|---|
@@ -279,6 +280,22 @@ SQL Server y PostgreSQL son **servicios de Windows** y arrancan solos con el ser
 | 4 | Interfaz | `cd C:\proyecto-grupal\Proyecto-UI` → `npm run preview -- --host` | `Local` / `Network` en el puerto 3000 |
 
 No hace falta volver a compilar la interfaz en cada arranque.
+
+### 5.1 Arranque automático al encender el servidor
+
+El archivo [`Scripts-servidor/iniciar-todo.bat`](../Scripts-servidor/iniciar-todo.bat) enciende Tomcat, el web service, el worker y la interfaz, en ese orden y con esperas (90 s para Flowable y 120 s para el WS). No contiene contraseñas: cada componente lee las suyas desde su `.env`. La salida de cada componente queda en `C:\peluditos\ws.log`, `worker.log` y `ui.log`.
+
+1. Copie el archivo a `C:\peluditos\iniciar-todo.bat`.
+2. En un CMD **como administrador**, registre la tarea (pide la contraseña del usuario de Windows, sin mostrarla):
+
+   ```bat
+   schtasks /create /tn "Peluditos inicio" /tr "C:\peluditos\iniciar-todo.bat" /sc onstart /delay 0001:00 /ru peluditosadmin /rp * /rl highest
+   ```
+
+   `/sc onstart` ejecuta la tarea cada vez que arranca Windows, `/delay 0001:00` espera un minuto para que SQL Server y PostgreSQL estén listos, y `/rl highest` la ejecuta con permisos de administrador. Funciona **aunque nadie haya iniciado sesión**.
+3. Pruebe con `shutdown /r /t 0`: unos 6 minutos después, la interfaz debe responder desde fuera del servidor sin intervención.
+
+Con la tarea activa, **no inicie los componentes también a mano**, porque los puertos ya estarían ocupados. Para detenerlos: `schtasks /end /tn "Peluditos inicio"` no basta (los procesos siguen); use el Administrador de tareas (procesos `java.exe` y `node.exe`) o reinicie después de deshabilitar la tarea con `schtasks /change /tn "Peluditos inicio" /disable`.
 
 **Apagar:** en orden inverso. Para detener un componente, haga clic en su ventana y presione **Ctrl+C** (responda `Y`); Tomcat se detiene con `shutdown.bat`. Si el título de la ventana dice **"Select…"**, la consola está en modo selección y el programa queda **pausado**: presione **Esc** para que siga.
 
