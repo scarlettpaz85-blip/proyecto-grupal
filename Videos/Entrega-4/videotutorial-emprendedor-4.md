@@ -1,11 +1,17 @@
-# Videotutorial para el emprendedor – Entrega 4
 
-- **Enlace:** [pegar enlace YouTube (no listado) / Drive]
-- **Duración:** mm:ss (5–10 min)
-- **Fecha de grabación:** AAAA-MM-DD
+# Video tutorial para el emprendedor – Entrega 4
 
-## Guion sugerido (lenguaje simple, sin tecnicismos)
-1. ¿Qué problema del negocio estamos resolviendo?
-2. Demostración: cómo se ve y se usa
-3. Qué cambia para el emprendedor
-4. Próximos pasos y preguntas para él/ella
+- **Enlace del video:** https://drive.google.com/file/d/15clWbtSvz1-g_05xDpGcChnTjEXVY22r/view?usp=sharing
+- **Duración:** 3:30 aproximadamente
+- **Fecha de grabación:** 2026-11-30
+
+## Contenido del video
+
+En este video se muestra cómo utilizar el sistema Peluditos Pet Chile y se explica la función de sus cuatro secciones principales:
+
+1. **Anotar:** permite registrar y clasificar las consultas de los clientes.
+2. **Campañas:** permite gestionar campañas relacionadas con fechas relevantes.
+3. **Bandeja:** muestra las tareas pendientes y los seguimientos que se deben realizar.
+4. **Lista:** permite visualizar los clientes y sus datos registrados.
+
+El video tiene como objetivo enseñar al emprendedor el funcionamiento básico del sistema.
