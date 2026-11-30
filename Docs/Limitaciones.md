@@ -8,9 +8,9 @@ Este documento declara lo que la solución **no hace** o hace de forma provisori
 
 | # | Limitación | Impacto | Mejora propuesta |
 |---|---|---|---|
-| L1 | Después de reiniciar el servidor, **Tomcat, el web service, el worker y la interfaz se inician a mano**, cada uno en su consola. SQL Server y PostgreSQL sí arrancan solos. | Si el servidor se reinicia y nadie levanta los componentes, la interfaz no funciona. | Registrar los cuatro como servicios de Windows (Tomcat trae `service.bat`; el resto con NSSM o el Programador de tareas) para que arranquen solos. |
+| L1 | ✅ **Resuelta el 30-11-2026.** Antes, después de reiniciar el servidor, Tomcat, el web service, el worker y la interfaz se iniciaban a mano. Ahora una **tarea programada de Windows** ejecuta `Scripts-servidor/iniciar-todo.bat` al arrancar y los enciende solos (manual técnico, sección 5.1). | Queda una mejora menor: el arranque usa esperas fijas en vez de comprobar que cada componente esté listo, y las consolas no se ven (la salida queda en archivos `.log`). | Registrar cada componente como servicio de Windows (Tomcat trae `service.bat`; el resto con NSSM), con reinicio automático si se cae. |
 | L2 | La interfaz se sirve con `vite preview` por **HTTP**, sin certificado. | El navegador muestra "No es seguro" y el tráfico (incluidos los datos de los clientes) no va cifrado. | Servir la carpeta `dist/` con un servidor web (Nginx o IIS) que actúe como *proxy* hacia `/flowable-rest` y `/api`, con un dominio y un certificado HTTPS. |
-| L3 | La VM tiene **apagado automático a las 2:00** y el equipo la detiene después de usarla para cuidar el crédito de Azure for Students. La **IP pública es dinámica**. | La solución no está disponible las 24 horas, y la dirección puede cambiar al volver a encenderla. | En producción: VM siempre encendida (o un PC del negocio) con IP estática o un nombre DNS. |
+| L3 | La VM se mantiene encendida **durante el período de evaluación** (apagado automático desactivado e IP pública estática desde el 30-11-2026), pero depende del crédito de Azure for Students (unos US$ 5–7 diarios). | Una vez terminada la evaluación, la VM se detendrá para no agotar el crédito. | En producción: un servidor o PC del negocio permanente, o una suscripción de pago, con un nombre DNS. |
 | L4 | La VM está en **Brazil South** porque la suscripción de estudiante no permite Chile Central ni East US. | Algo más de latencia desde Chile; no afecta el funcionamiento. | Con una suscripción comercial, usar la región Chile Central. |
 | L5 | **Un solo servidor** para todos los componentes, con respaldos manuales (manual técnico, sección 7). | Si falla el servidor, la solución queda detenida hasta restaurarlo. | Respaldos programados de las dos bases y, si el negocio crece, separar las bases de datos en un servicio administrado. |
 
@@ -36,6 +36,8 @@ Este documento declara lo que la solución **no hace** o hace de forma provisori
 ## 4. Qué sí quedó resuelto en la Entrega 4
 
 Para contrastar con las limitaciones declaradas en la Entrega 3:
+
+- Los componentes **arrancan solos** al encender o reiniciar el servidor (tarea programada), y la solución queda **disponible en una IP fija**.
 
 - La interfaz ya no corre con el servidor de desarrollo: se **compila** (`npm run build`) y se sirve la versión de producción.
 - Los **cuatro componentes** leen su configuración desde `.env` y traen `.env.example`. Se eliminó la última contraseña escrita en el código (`'test'` en la interfaz).

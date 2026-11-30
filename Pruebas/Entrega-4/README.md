@@ -71,10 +71,21 @@ Se reinició **la máquina virtual completa** (Windows → Reiniciar). SQL Serve
 
 **Conclusión:** la información de negocio persiste en SQL Server y el estado de los procesos persiste en PostgreSQL, incluso después de reiniciar el servidor completo. Los procesos ya terminados siguen consultables en el historial de Flowable y sus datos de negocio quedan vinculados por el `process_instance_id`.
 
-## 5. Pruebas de entregas anteriores
+## 5. Arranque automático después de reiniciar (30-11-2026)
+
+Se registró la tarea programada "Peluditos inicio" ([`Scripts-servidor/iniciar-todo.bat`](../../Scripts-servidor/iniciar-todo.bat)) y se reinició el servidor con `shutdown /r /t 0`, **sin volver a conectarse** a él.
+
+| # | Prueba | Resultado esperado | Resultado obtenido | Evidencia | Estado |
+|---|---|---|---|---|---|
+| A1 | Interfaz disponible después del reinicio, sin intervención | `http://191.232.199.141:3000` responde desde un equipo externo | Responde unos 6 minutos después del reinicio | [19](evidencias/19_Arranque_automatico_UI.png) | ✅ |
+| A2 | Web service y SQL Server arrancados | La Lista muestra "WS activo" y los leads guardados | "WS activo"; `chris c` (Convertido) y `valentina` (No convertido) | [20](evidencias/20_Arranque_automatico_Lista_WS.png) | ✅ |
+| A3 | Flowable arrancado | La Bandeja carga sin errores | Bandeja cargada ("No hay tareas pendientes") | [21](evidencias/21_Arranque_automatico_Bandeja_Flowable.png) | ✅ |
+| A4 | Worker arrancado | Al anotar un lead, el worker lo registra en el WS y aparece "Realizar seguimiento" | Lead de prueba registrado (id 4) y tarea "Realizar seguimiento" en la bandeja | [22](evidencias/22_Arranque_automatico_worker_lead.png) | ✅ |
+
+## 6. Pruebas de entregas anteriores
 
 Las pruebas de servicios web y de error (WS apagado, SQL Server apagado, formulario incompleto, Flowable apagado, campaña sin clientes) se realizaron en la Entrega 3 y no cambiaron con el despliegue: [`Pruebas/Entrega-3/`](../Entrega-3/README.md). Jennifer Igor España registró pruebas adicionales del web service para la Entrega 4 en [`Proyecto-WS/Evidencia-EV-4/`](../../Proyecto-WS/Evidencia-EV-4/).
 
-## 6. Limitaciones
+## 7. Limitaciones
 
-Lo que no se cubrió o queda provisorio (arranque manual de componentes, HTTP sin certificado, falta de inicio de sesión, entre otros) está en [`Docs/Limitaciones.md`](../../Docs/Limitaciones.md).
+Lo que no se cubrió o queda provisorio (HTTP sin certificado, falta de inicio de sesión, entre otros) está en [`Docs/Limitaciones.md`](../../Docs/Limitaciones.md).

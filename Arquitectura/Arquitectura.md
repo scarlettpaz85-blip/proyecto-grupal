@@ -185,7 +185,7 @@ La solución quedó desplegada en Azure el 28-11-2026. Datos reales del desplieg
 
 | Elemento | Dato del despliegue |
 |---|---|
-| Servidor | VM Windows Server 2022 · Azure Brazil South · Standard D2s v4 (2 vCPU, 8 GiB) · IP pública `191.232.199.141` (dinámica) |
+| Servidor | VM Windows Server 2022 · Azure Brazil South · Standard D2s v4 (2 vCPU, 8 GiB) · IP pública estática `191.232.199.141` |
 | Acceso público | Solo `http://191.232.199.141:3000` (interfaz). Reglas de entrada: 3000 y 3389 (RDP para administración) |
 | Flowable OSS | Tomcat 10.1.62 + `flowable-rest` 7.2.0 en `http://localhost:8080/flowable-rest` (solo interno) |
 | PostgreSQL | PostgreSQL 19 en `localhost:5432`, base `flowable_db`, usuario `flowable` |
@@ -194,7 +194,7 @@ La solución quedó desplegada en Azure el 28-11-2026. Datos reales del desplieg
 | External Worker | `FLOWABLE_URL=http://127.0.0.1:8080/flowable-rest` · `WS_URL=http://127.0.0.1:8081/api` |
 | Interfaz propia | `npm run build` + `npm run preview -- --host` en el puerto 3000; *proxy* de Vite hacia `/flowable-rest` y `/api` |
 | Seguridad | Contraseñas solo en los `.env` del servidor y en `flowable-default.properties`; contraseña de `rest-admin` cambiada; firewall de Windows y grupo de seguridad de Azure con solo 3000 y 3389 abiertos |
-| Operación | Apagado automático a las 2:00 y VM detenida fuera de uso (crédito de estudiante). Componentes iniciados a mano (ver limitaciones) |
+| Operación | IP pública estática y VM encendida durante la evaluación. Los cuatro componentes arrancan solos al encender el servidor mediante una tarea programada (`Scripts-servidor/iniciar-todo.bat`) |
 
 Procedimiento completo: [`Docs/Manual-Tecnico.md`](../Docs/Manual-Tecnico.md). Las contraseñas, tokens y archivos `.env` reales se mantienen fuera del repositorio.
 
