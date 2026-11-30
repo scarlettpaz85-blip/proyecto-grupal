@@ -40,3 +40,10 @@
 - **Duración:** 6:00
 - **Fecha de grabación:** 2026-11-30
 - **Tema:** Flowable OSS 7.2, PostgreSQL, External Worker, configuración externa y preparación del repositorio para el despliegue en Azure.
+
+## Grabación individual – Eunices
+
+- **Enlace:** [Ver video técnico](https://drive.google.com/file/d/1mNVYqARHs9hLqHG7EUp6p9M7L3l4MCKK/view?usp=sharing)
+- **Duración:** 4:04
+- **Fecha de grabación:** 2026-11-30
+- **Tema:** Evolucion, construccion interfaz de usuario de funcionamiento agil , modificable .
