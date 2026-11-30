@@ -1,17 +1,16 @@
 # Video técnico para el profesor – Entrega 4
 
-- **Enlace:** [pegar enlace YouTube (no listado) / Drive]
-- **Duración:** mm:ss (5–10 min)
-- **Fecha de grabación:** AAAA-MM-DD
+- **Enlace:** grabaciones individuales (ver abajo)
+- **Fecha de grabación:** 2026-11-30
 
 ## Participación individual (cada integrante explica su trabajo)
 
 | Minuto | Integrante | Tema / componente |
 |---|---|---|
-| 09:10 | Christopher Comas | Introducción y arquitectura |
-| | | BPMN y despliegue en Flowable |
-| | | Servicios web / External Worker |
-| | | UI y demo end-to-end |
+| 00:00 | Christopher Comas Celis | Introducción y arquitectura |
+| | Christopher Comas Celis / Scarlett Paz Araya | BPMN y despliegue en Flowable |
+| | Jennifer Igor España / Scarlett Paz Araya | Servicios web / External Worker |
+| | Eunices Belén Trujillo | UI y demo end-to-end |
 
 ## Puntos a mostrar
 - Commits y actas que respaldan el avance
@@ -31,6 +30,6 @@
 ## Grabación individual – Christopher
 
 - **Enlace:** [Ver video técnico](https://drive.google.com/file/d/1hcDrsuL6SZIywea6zX0okn4E4vWK6WVU/view?usp=sharing)
-- **Duración:** m:ss
+- **Duración:** 9:10
 - **Fecha de grabación:** 2026-11-30
 - **Tema:** Arquitectura, procesos BPMN, despliegue en Azure, configuración externa, pruebas y limitaciones.
