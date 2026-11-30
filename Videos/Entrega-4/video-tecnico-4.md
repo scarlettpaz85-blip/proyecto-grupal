@@ -33,3 +33,10 @@
 - **Duración:** 9:10
 - **Fecha de grabación:** 2026-11-30
 - **Tema:** Arquitectura, procesos BPMN, despliegue en Azure, configuración externa, pruebas y limitaciones.
+
+## Grabación individual – Scarlett
+
+- **Enlace:** [Ver video técnico](https://drive.google.com/file/d/1XdGB0b9wY3-xPIVCN08b-LcEiDbtigW4/view?usp=drive_link)
+- **Duración:** 6:00
+- **Fecha de grabación:** 2026-11-30
+- **Tema:** Flowable OSS 7.2, PostgreSQL, External Worker, configuración externa y preparación del repositorio para el despliegue en Azure.
