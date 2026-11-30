@@ -17,3 +17,11 @@
 - Commits y actas que respaldan el avance
 - Ejecución real (instancias y tareas en el motor)
 - Uso de IA y prompts (si aplica)
+
+---
+
+## Grabación individual – Jennifer
+
+- **Enlace:** [Ver video técnico](https://drive.google.com/file/d/1acfAt3ZV2LhG16p__2ms3dfq6r6jsDLL/view?usp=sharing)
+- **Fecha de grabación:** 2026-11-30
+- **Tema:** Base de datos y servicio web de Peluditos Pet Chile.
